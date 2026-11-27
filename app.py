@@ -169,7 +169,7 @@ if not st.session_state.selesai:
 
     # --- EFEK KOLOM DINAMIS: TOMBOL IYA MEMBESAR, TOMBOL NGGAK MENYUSUT ---
     
-    col1, col2 = st.columns([lebar_iya, lebar_nggak])
+    col1, col2 = st.columns(2)
     
     with col1:
         teks_iya = "Iya"
