@@ -3,7 +3,7 @@ import random
 
 # 1. SETTING HALAMAN PREMIUM
 st.set_page_config(
-    page_title="Happy Birthday BSF! 🎂🎉", 
+    page_title="HAPPY BIRTHDAY BSF! 🎂🎉", 
     page_icon="👑", 
     layout="centered"
 )
@@ -11,32 +11,29 @@ st.set_page_config(
 # Ambil jumlah klik "Nggak" saat ini
 hitung_klik = st.session_state.get('hitung', 0)
 
-# Tombol "Iya" bakal terus membesar TANPA BATAS selama dia terus ngeklik "Nggak"
-font_size_iya = 10 + (hitung_klik * 6)
+# Ukuran font tombol "Iya" TERUS MEMBESAR tanpa batas
+font_size_iya = 18 + (hitung_klik * 6)
 padding_iya = 10 + (hitung_klik * 8)
 
-# Hitung level emosi/kemarahan web dari 0% sampai 100% (nambah 10% tiap klik)
-level_emosi = min(hitung_klik * 10, 100)
-
-# 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS
+# 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS UNTUK TOMBOL
 st.markdown(f"""
     <!-- Load Animate.css untuk efek teks bergerak -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     
     <style>
-    /* Background gradasi mewah */
+    /* Background gradasi mewah dreamy pastel */
     .stApp {{
-        background: linear-gradient(35deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
+        background: linear-gradient(135deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
     }}
     
     /* Wadah utama bergaya kaca transparan mewah (Glassmorphism) */
     .glass-card {{
-        background: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.60);
         box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-        backdrop-filter: blur(8.5px);
-        -webkit-backdrop-filter: blur(8.5px);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
         border-radius: 25px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         padding: 30px;
         text-align: center;
         margin-bottom: 25px;
@@ -51,7 +48,7 @@ st.markdown(f"""
         text-align: center;
         text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
         margin-top: 10px;
-        margin-bottom: 10px;
+        margin-bottom: 5px;
     }}
 
     /* Subtitle Badge Rame */
@@ -70,43 +67,15 @@ st.markdown(f"""
     /* Teks Narasi */
     .mega-text {{ 
         font-family: 'Inter', sans-serif;
-        font-size: 20px !important; 
+        font-size: 19px !important; 
         color: #333333;
         font-weight: 500;
         text-align: center; 
         line-height: 1.8;
     }}
-
-    /* KOTAK METERAN EMOSI KUSTOM */
-    .emotion-box {{
-        background: rgba(255, 255, 255, 0.6);
-        border-radius: 15px;
-        padding: 15px;
-        margin-bottom: 20px;
-        border: 2px solid #ff3366;
-        box-shadow: 0 4px 15px rgba(255, 51, 102, 0.2);
-    }}
     
-    .emotion-bar-container {{
-        width: 100%;
-        background-color: #e0e0e0;
-        border-radius: 20px;
-        height: 22px;
-        overflow: hidden;
-        margin-top: 8px;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
-    }}
-    
-    .emotion-bar-fill {{
-        width: {level_emosi}%;
-        height: 100%;
-        background: linear-gradient(90deg, #ff9a9e 0%, #ff3366 100%);
-        border-radius: 20px;
-        transition: width 0.4s ease-in-out;
-    }}
-    
-    /* HANYA TOMBOL IYA DI HALAMAN UTAMA YANG MEMBESAR */
-    div[data-testid="stColumn"]:nth-of-type(1) > div > div > div > .stButton>button {{
+    /* TOMBOL IYA (TERUS MEMBESAR TANPA BATAS) */
+    div[data-testid="stColumn"]:nth-of-type(1) .stButton>button {{
         background-color: #ff3366 !important;
         color: white !important;
         border: none !important;
@@ -119,8 +88,12 @@ st.markdown(f"""
         box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4) !important;
     }}
     
-    /* TOMBOL NGGAK DI HALAMAN UTAMA */
-    div[data-testid="stColumn"]:nth-of-type(2) > div > div > div > .stButton>button {{
+    div[data-testid="stColumn"]:nth-of-type(1) .stButton>button:hover {{
+        transform: scale(1.03) !important;
+    }}
+    
+    /* TOMBOL NGGAK (MENYUSUT TERUS) */
+    div[data-testid="stColumn"]:nth-of-type(2) .stButton>button {{
         background-color: #ffffff !important;
         color: #777777 !important;
         border: 1px solid #cccccc !important;
@@ -128,12 +101,11 @@ st.markdown(f"""
         font-weight: bold !important;
         font-size: 16px !important;
         padding: 8px 12px !important;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
     }}
     </style>
     """, unsafe_allow_html=True)
 
-# 3. INITIALIZE STATE (Memori Klik)
+# 3. INITIALIZE STATE (Memori Klik & Posisi Tombol)
 if 'hitung' not in st.session_state:
     st.session_state.hitung = 0
 if 'selesai' not in st.session_state:
@@ -147,7 +119,7 @@ if 'posisi_acak' not in st.session_state:
 if not st.session_state.selesai:
     st.markdown("""
         <marquee behavior="scroll" direction="left" style="background: #ff3366; color: white; font-weight: bold; padding: 6px; border-radius: 10px; margin-bottom: 15px;">
-            🚨 PERHATIAN: ADA YANG ULANG TAHUN HARI INI! DILARANG KERAS MENGELAK ATAU MEMENCET TOMBOL NGGAK! 🚨 WAKTUNYA HURU-HARA SWEET SEVENTEEN 👑✨
+            🚨 PERHATIAN: TOMBOL NGGAK BISA KABUR! JANGAN HARAP BISA KLIK DENGAN TENANG! 🚨 WAKTUNYA HURU-HARA SWEET SEVENTEEN 👑✨
         </marquee>
     """, unsafe_allow_html=True)
 
@@ -155,22 +127,21 @@ if not st.session_state.selesai:
     st.markdown('<div style="text-align: center;"><span class="badge-info">🎂 SPESIAL 7 DESEMBER • WARNING: BIKIN EMOSI 🎂</span></div>', unsafe_allow_html=True)
     
     st.markdown('<div class="glass-card animate__animated animate__fadeIn">', unsafe_allow_html=True)
-
+    
     col_g1, col_g2 = st.columns(2)
     with col_g1:
-        st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjhlOGQ1ZDQ3a3hrZzRtYXh0NTJnZm1qbWs0dHcxeGkydG9jcGo5cSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/y4nk5bgwpWL6T5Ax9y/giphy.gif", use_container_width=True)
+        st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif", use_container_width=True)
     with col_g2:
-        st.image("https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3M3FkanJyeGYyOXR2cWdrYXd1ZWs1NXR3N2lhNjRpbGwwc3VwazdhYSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/1nymcq1Nzg1OzE5PyW/giphy.gif", use_container_width=True)
-                 
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif", use_container_width=True)
-    st.markdown('<p class="mega-text">Denger-denger hari ini ada yang jatah umurnya berkurang nih... <br><b>Kamu yang ulang tahun hari ini kan? 👀</b></p>', unsafe_allow_html=True)
+        st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExajJoNHo0OHY2bTR3azFrcWp5N3lhbjRkMGhucTNkYndmNW96eG5yayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/3oz8xAFtphMRurshu0/giphy.gif", use_container_width=True)
+        
+    st.markdown('<p class="mega-text">Denger-denger hari ini ada jatah umur yang berkurang drastis nih wkwk...<br><b>Jujur, kamu kan yang lagi ulang tahun hari ini? 👀✨</b></p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
-    # --- EFEK KOLOM DINAMIS & POSISI ACAK ---
+    # --- EFEK KOLOM DINAMIS & POSISI ACAK (KABUR) ---
     lebar_iya = 1 + (st.session_state.hitung * 0.6)
     lebar_nggak = max(1 - (st.session_state.hitung * 0.15), 0.15)
-
+    
+    # Kalau posisi_acak True, posisi tombol "Iya" dan "Nggak" ditukar (acak posisi)
     if st.session_state.posisi_acak:
         kolom_kiri, kolom_kanan = st.columns([lebar_nggak, lebar_iya])
         btn_kiri = kolom_kiri.button("Nggak", use_container_width=True)
@@ -185,6 +156,7 @@ if not st.session_state.selesai:
             
         btn_kanan = kolom_kanan.button(teks_iya, use_container_width=True)
         
+        # Logika tombol diklik di posisi acak
         if btn_kiri:
             st.session_state.hitung += 1
             st.session_state.posisi_acak = random.choice([True, False])
@@ -195,45 +167,28 @@ if not st.session_state.selesai:
             
     else:
         col1, col2 = st.columns([lebar_iya, lebar_nggak])
-                
+        
         with col1:
-            teks_iya = "Iya"
+            teks_iya = "Iya, Aku Ulang Tahun! 🎉"
             if st.session_state.hitung >= 2:
-                teks_iya = "Iya"
-            if st.session_state.hitung >= 3:
-                teks_iya = "IYA"
+                teks_iya = "Iya, Ngaku deh! 😭"
             if st.session_state.hitung >= 4:
-                teks_iya = "IYAA"
-            if st.session_state.hitung >= 5:
-                teks_iya = "IYAAAA"
+                teks_iya = "IYA KOK, UDAH PENCET AJA! 🫵"
             if st.session_state.hitung >= 6:
-                teks_iya = "IYAAAAAAA"
-            if st.session_state.hitung >= 7:
                 teks_iya = "PENCET INI ATAU GUE NGAMBEK! 🔥"
                 
             if st.button(teks_iya, use_container_width=True):
                 st.session_state.selesai = True
                 st.rerun()
-
+                
         with col2:
             if st.button("Nggak", use_container_width=True):
                 st.session_state.hitung += 1
+                # Setiap kali diklik "Nggak", posisi tombolnya diacak (pindah tempat) biar kayak kabur!
                 st.session_state.posisi_acak = random.choice([True, False])
                 st.rerun() 
 
-    # --- METERAN EMOSI ---
-    st.markdown(f"""
-    <div class="emotion-box">
-        <div style="font-weight: bold; color: #ff3366; font-family: 'Poppins', sans-serif;">
-            🔥 Level Kekesalan: {level_emosi}%
-        </div>
-        <div class="emotion-bar-container">
-            <div class="emotion-bar-fill"></div>
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-    
-    # REAKSI MENGELAK LOOPING
+    # REAKSI MENGELAK BERPUTAR (LOOPING)
     if st.session_state.hitung > 0:
         h = st.session_state.hitung
         st.markdown('<div class="animate__animated animate__shakeX">', unsafe_allow_html=True)
@@ -241,21 +196,21 @@ if not st.session_state.selesai:
         pesan_loop = h % 6
         
         if pesan_loop == 1:
-            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw!")
+            st.warning(f"Klik ke-{h}: Eh tombolnya kabur pindah posisi wkwk! Jangan ngeles terus! 🧐")
         elif pesan_loop == 2:
-            st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER 😤")
+            st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! TOMBOLNYA LARI-LARI TUH 😤")
         elif pesan_loop == 3:
-            st.error(f"Klik ke-{h}: WOY MONYET!")
+            st.error(f"Klik ke-{h}: WOY MONYET! Kejar tuh tombol 'Nggak' yang suka pindah tempat! 🐒")
         elif pesan_loop == 4:
-            st.info(f"Klik ke-{h}: Capek kan mencet tombol 'Nggak'?")
+            st.info(f"Klik ke-{h}: Capek kan ngejar tombol 'Nggak' yang suka ngeles? Pencet 'Iya' aja yang raksasa! 💻😭")
         elif pesan_loop == 5:
-            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!?")
+            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!? Udah mau pusing kan tombolnya pindah mulu? 🫵🔥")
         else:
-            st.warning(f"Klik ke-{h}: LU ngeyel terus!")
+            st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombolnya suka teleport sendiri, mending ngaku deh! 🤣💀")
             
         st.markdown('</div>', unsafe_allow_html=True)
 
-# 5. LOGIKA HALAMAN KEJUTAN
+# 5. LOGIKA HALAMAN KEJUTAN (SETELAH KLIK IYA)
 else:
     st.balloons()
     st.snow()
@@ -263,7 +218,7 @@ else:
     st.markdown('<div class="animate__animated animate__jackInTheBox mega-title">✨ HAPPY BIRTHDAY, PENDEK! ✨</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IaGqkVQit54xT6BUDj/giphy.gif", width=300)
+    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExajJoNHo0OHY2bTR3azFrcWp5N3lhbjRkMGhucTNkYndmNW96eG5yayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IaGqkVQit54xT6BUDj/giphy.gif", width=300)
     st.markdown("""
     <p class="mega-text">
     🎂 <b>Happy Birthday, Bsf! 🥳🎈</b> 🎂<br><br>
@@ -271,7 +226,6 @@ else:
     nanti kamu tersadar kalau kamu ini WNI wkekekekek. Wish you all the best yahh kekasih Furuya Rei!! 
     OMG im lucky to meet you dah asli. Mungkin you lah alasan gw lahir ke bumi. pas dikasih 77 pertanyaan terselip pertanyaan 
     ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf ✨<br><br>
-    <span style="font-size: 22px; color: #ff3366;"><b>🎁 Pertanyaan Terakhir: Kapan nih kita bertemu lagih? Ditunggu undangannya ya! 🍕🍰</b></span>
     </p>
     """, unsafe_allow_html=True)
     
@@ -288,16 +242,13 @@ else:
     with k3:
         if st.button("Kado Emas 👑", use_container_width=True):
             st.session_state.kado_pilih = "emas"
-
-    # AMAN: Menggunakan .get() untuk menghindari KeyError
-    pilihan_kado = st.session_state.get("kado_pilih", None)
-    
-    if pilihan_kado == "merah":
-        st.error("🎁 **Isi Kado Merah:** Lu nraktir gw!")
-    elif pilihan_kado == "biru":
-        st.info("🎀 **Isi Kado Biru:** Gw ditraktir lu!")
-    elif pilihan_kado == "emas":
-        st.success("👑 **Isi Kado Emas:** Prabowo lengser wkwk!")
+            
+    if st.session_state.kado_pilih == "merah":
+        st.error("🎁 **Isi Kado Merah:** Tiket gratis ditraktir seblak level neraka (syarat & ketentuan: dibayarin pakai doa doang wkwk).")
+    elif st.session_state.kado_pilih == "biru":
+        st.info("🎀 **Isi Kado Biru:** Halusinasi 1 jam penuh ditemenin Furuya Rei versi karton 2D. Lumayan kan wkwk!")
+    elif st.session_state.kado_pilih == "emas":
+        st.success("👑 **Isi Kado Emas:** Ucapan tulus dari lubuk hati terdalam: Semoga semua impian 17 tahunmu terwujud, sehat & sukses selalu bestie tercinta! ✨")
 
     st.markdown('</div>', unsafe_allow_html=True)
     
