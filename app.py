@@ -164,7 +164,6 @@ if not st.session_state.selesai:
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">👑 sweet seventeen 👑</div>', unsafe_allow_html=True)
     st.markdown('<div style="text-align: center;"><span class="party-badge">✨ SPESIAL 7 DESEMBER • MUTIA RAHMANI AQSA ✨</span></div>', unsafe_allow_html=True)
 
-    
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
     st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ216aXE0MW5vNjZudzBnZXpzdnhzbmE1emN6ZGtwcGlwcDdtOWg2eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OqKrj1ARvDxne2oqFT/giphy.gif", use_container_width=True)
     st.markdown('<p class="mega-text">pacarny furuyA rei ultah hhh <br><b>lu bukan pacarny furuya rei? 👀</b></p>', unsafe_allow_html=True)
