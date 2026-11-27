@@ -1,4 +1,5 @@
 import streamlit as st
+import random
 
 # 1. SETTING HALAMAN PREMIUM
 st.set_page_config(
@@ -11,8 +12,12 @@ st.set_page_config(
 hitung_klik = st.session_state.get('hitung', 0)
 
 # Ukuran font tombol "Iya" TERUS MEMBESAR tanpa batas
-font_size_iya = 18 + (hitung_klik * 6)
+font_size_iya = 10 + (hitung_klik * 6)
 padding_iya = 10 + (hitung_klik * 8)
+
+# Hitung level emosi/kemarahan web dari 0% sampai 100% (nambah 10% tiap klik)
+level_emosi = min(hitung_klik * 10, 100)
+
 
 # 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS UNTUK TOMBOL IYA
 st.markdown(f"""
@@ -49,7 +54,20 @@ st.markdown(f"""
         margin-top: 10px;
         margin-bottom: 10px;
     }}
-    
+
+    /* Subtitle Badge Rame */
+    .badge-info {{
+        display: inline-block;
+        background: #ff3366;
+        color: white;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 14px;
+        margin-bottom: 15px;
+        box-shadow: 0 4px 10px rgba(255,51,102,0.3);
+    }}
+
     /* Teks Narasi */
     .mega-text {{ 
         font-family: 'Inter', sans-serif;
@@ -58,6 +76,35 @@ st.markdown(f"""
         font-weight: 500;
         text-align: center; 
         line-height: 1.8;
+    }}
+
+    
+    /* KOTAK METERAN EMOSI KUSTOM */
+    .emotion-box {{
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 15px;
+        padding: 15px;
+        margin-bottom: 20px;
+        border: 2px solid #ff3366;
+        box-shadow: 0 4px 15px rgba(255, 51, 102, 0.2);
+    }}
+    
+    .emotion-bar-container {{
+        width: 100%;
+        background-color: #e0e0e0;
+        border-radius: 20px;
+        height: 22px;
+        overflow: hidden;
+        margin-top: 8px;
+        box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    }}
+    
+    .emotion-bar-fill {{
+        width: {level_emosi}%;
+        height: 100%;
+        background: linear-gradient(90deg, #ff9a9e 0%, #ff3366 100%);
+        border-radius: 20px;
+        transition: width 0.4s ease-in-out;
     }}
     
     /* TOMBOL IYA (TERUS MEMBESAR TANPA BATAS) */
@@ -87,6 +134,13 @@ st.markdown(f"""
         font-weight: bold !important;
         font-size: 18px !important;
         padding: 10px 15px !important;
+        transition: all 0.3s ease !important;
+        animation: pulse infinite 2s;
+        box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4) !important;
+    }}
+    
+    div[data-testid="stColumn"]:nth-of-type(2) .stButton>button:hover {{
+        transform: scale(1.03) !important;
     }}
     </style>
     """, unsafe_allow_html=True)
@@ -102,8 +156,8 @@ if not st.session_state.selesai:
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">👑 sweet seventeen 👑</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif", use_container_width=True)
-    st.markdown('<p class="mega-text">Denger-denger hari ini ada yang jatah umurnya berkurang nih... <br><b>Kamu yang ulang tahun hari ini kan? 👀</b></p>', unsafe_allow_html=True)
+    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ216aXE0MW5vNjZudzBnZXpzdnhzbmE1emN6ZGtwcGlwcDdtOWg2eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OqKrj1ARvDxne2oqFT/giphy.gif", use_container_width=True)
+    st.markdown('<p class="mega-text">pacarny furuyA rei ultah hhh <br><b>lu bukan pacarny furuya rei? 👀</b></p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     # --- EFEK KOLOM DINAMIS: TOMBOL IYA MEMBESAR, TOMBOL NGGAK MENYUSUT ---
@@ -115,11 +169,15 @@ if not st.session_state.selesai:
     with col1:
         teks_iya = "Iya"
         if st.session_state.hitung >= 2:
-            teks_iya = "Iya, Ngaku deh! 😭"
+            teks_iya = "Iya, Ngaku deh!"
+        if st.session_state.hitung >= 3:
+            teks_iya = "IYA KOK, UDAH PENCET AJA!"
         if st.session_state.hitung >= 4:
-            teks_iya = "IYA KOK, UDAH PENCET AJA! 🫵"
+            teks_iya = "PENCET INI ATAU GUE NGAMBEK!"
+        if st.session_state.hitung >= 5:
+            teks_iya = "GW BENCI LU BGT!"
         if st.session_state.hitung >= 6:
-            teks_iya = "PENCET INI ATAU GUE NGAMBEK! 🔥"
+            teks_iya = "BENCI!"
             
         if st.button(teks_iya, use_container_width=True):
             st.session_state.selesai = True
@@ -147,17 +205,17 @@ if not st.session_state.selesai:
         pesan_loop = h % 6
         
         if pesan_loop == 1:
-            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw! 🧐")
+            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw!")
         elif pesan_loop == 2:
             st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER 😤")
         elif pesan_loop == 3:
-            st.error(f"Klik ke-{h}: WOY MONYET! Ngaku aja napa! 🐒")
+            st.error(f"Klik ke-{h}: WOY MONYET!")
         elif pesan_loop == 4:
             st.info(f"Klik ke-{h}: Tombol 'Nggak'-nya udah mau ilang tuh di pojok! Pencet 'Iya' yang raksasa! 💻😭")
         elif pesan_loop == 5:
-            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!? Tombol 'Nggak' udah ciut banget! 🫵🔥")
+            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!?")
         else:
-            st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombol 'Nggak'-nya udah jadi remah-remah wkwk, mending ngaku! 🤣💀")
+            st.warning(f"Klik ke-{h}: Ngeyel mulu LOH!")
             
         st.markdown('</div>', unsafe_allow_html=True)
 
