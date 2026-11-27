@@ -15,9 +15,12 @@ hitung_klik = st.session_state.get('hitung', 0)
 font_size_iya = 10 + (hitung_klik * 6)
 padding_iya = 10 + (hitung_klik * 8)
 
+# Ukuran tombol "Nggak" MAKIN MENYUSUT KECIL
+font_size_nggak = max(18 - (hitung_klik * 2), 6)
+padding_nggak = max(10 - (hitung_klik * 1), 2)
+
 # Hitung level emosi/kemarahan web dari 0% sampai 100% (nambah 10% tiap klik)
 level_emosi = min(hitung_klik * 10, 100)
-
 
 # 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS UNTUK TOMBOL IYA
 st.markdown(f"""
