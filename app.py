@@ -221,6 +221,24 @@ if not st.session_state.selesai:
 
 # 5. LOGIKA HALAMAN KEJUTAN (SETELAH KLIK IYA)
 else:
+    if not st.session_state.selesai:
+    st.markdown("""
+        <marquee behavior="scroll" direction="left" style="background: #ff3366; color: white; font-weight: bold; padding: 6px; border-radius: 10px; margin-bottom: 15px;">
+            🚨 PERHATIAN: ADA YANG ULANG TAHUN HARI INI! DILARANG KERAS MENGELAK ATAU MEMENCET TOMBOL NGGAK! 🚨 WAKTUNYA HURU-HARA SWEET SEVENTEEN 👑✨
+        </marquee>
+    """, unsafe_allow_html=True)
+
+    st.markdown('<div class="animate__animated animate__bounceIn mega-title">👑 SWEET SEVENTEEN PARTY 👑</div>', unsafe_allow_html=True)
+    st.markdown('<div style="text-align: center;"><span class="party-badge">✨ SPESIAL 7 DESEMBER • MUTIA RAHMANI AQSA ✨</span></div>', unsafe_allow_html=True)
+    
+    st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
+    
+    col_g1, col_g2 = st.columns(2)
+    with col_g1:
+        st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExemdvajM5NnBmcGN4N3AzaXBhMDc0cTk5a2FiYXdqYWNydGJvcmx4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/fx8HHVnj3Zpo1lbCkS/giphy.gif", use_container_width=True)
+    with col_g2:
+        st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExemdvajM5NnBmcGN4N3AzaXBhMDc0cTk5a2FiYXdqYWNydGJvcmx4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/uyfgCPQeCjYMVxt2m3/giphy.gif", use_container_width=True)
+
     st.balloons()
     st.snow()
     
