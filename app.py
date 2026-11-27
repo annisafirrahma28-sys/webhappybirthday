@@ -239,9 +239,6 @@ else:
     with col_g2:
         st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExemdvajM5NnBmcGN4N3AzaXBhMDc0cTk5a2FiYXdqYWNydGJvcmx4MiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/uyfgCPQeCjYMVxt2m3/giphy.gif", use_container_width=True)
 
-    st.balloons()
-    st.snow()
-    
     st.markdown('<div class="animate__animated animate__jackInTheBox mega-title">✨ HAPPY BIRTHDAY, PENDEK! ✨</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
