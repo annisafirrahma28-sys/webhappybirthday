@@ -157,7 +157,7 @@ if not st.session_state.selesai:
     
     st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
 
-     col_g1, col_g2 = st.columns(2)
+    col_g1, col_g2 = st.columns(2)
     with col_g1:
         st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ216aXE0MW5vNjZudzBnZXpzdnhzbmE1emN6ZGtwcGlwcDdtOWg2eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/lopdReXnv4iOLFPPft/giphy.gif", use_container_width=True)
     with col_g2:
