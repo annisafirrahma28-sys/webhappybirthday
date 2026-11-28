@@ -75,6 +75,12 @@ st.markdown(f"""
         font-weight: bold !important;
         font-size: 16px !important;
         padding: 8px 12px !important;
+        transition: all 0.3s ease !important;
+        animation: pulse infinite 2s;
+        box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4) !important;
+    }}
+    div[data-testid="stColumn"]:nth-of-type(2) .stButton>button:hover {{
+        transform: scale(1.03) !important;
     }}
     </style>
     """, unsafe_allow_html=True)
@@ -82,10 +88,10 @@ st.markdown(f"""
 # 1. HALAMAN PALING DEPAN: ISI NAMA
 if st.session_state.tahap == "nama":
     st.markdown("<h3 style='text-align: center; color: #333333;'>Isi nama kamu dulu</h3>", unsafe_allow_html=True)
-    nama = st.text_input("Nama", key="input_nama_keju", placeholder="Ketik nama kamu...", label_visibility="collapsed")
+    nama = st.text_input("Nama", key="input_nama_Mutia", placeholder="Ketik nama kamu...", label_visibility="collapsed")
 
     if st.button("Masuk", use_container_width=True):
-        if nama.strip().lower() == "keju":
+        if nama.strip().lower() == "Mutia":
             st.session_state.salah_nama = False
             st.session_state.tahap = "tanya"
             st.rerun()
@@ -101,8 +107,8 @@ elif st.session_state.tahap == "tanya":
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">👑 sweet seventeen 👑</div>', unsafe_allow_html=True)
 
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif", use_container_width=True)
-    st.markdown('<p class="mega-text">Denger-denger hari ini ada yang jatah umurnya berkurang nih... <br><b>Kamu yang ulang tahun hari ini kan? 👀</b></p>', unsafe_allow_html=True)
+    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnFhajA5ZHZtbTA3MDc4eGp2NnEyYnRheGw5eWVhOTVscjBiY2JrbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OqKrj1ARvDxne2oqFT/giphy.gif", use_container_width=True)
+    st.markdown('<p class="mega-text">Denger-denger hari ini pacarnyah furuya rei ulang tahun <br><b>you kan? ap bukan?</b></p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     lebar_iya = 1 + (st.session_state.hitung * 0.6)
@@ -112,9 +118,9 @@ elif st.session_state.tahap == "tanya":
     with col1:
         teks_iya = "Iya"
         if st.session_state.hitung >= 2:
-            teks_iya = "Iya, Ngaku deh! 😭"
+            teks_iya = "Iya, Ngaku deh!"
         if st.session_state.hitung >= 4:
-            teks_iya = "IYA KOK, UDAH PENCET AJA! 🫵"
+            teks_iya = "IYA KOK, UDAH PENCET AJA!"
         if st.session_state.hitung >= 6:
             teks_iya = "PENCET INI ATAU GUE NGAMBEK! 🔥"
 
@@ -132,17 +138,17 @@ elif st.session_state.tahap == "tanya":
         st.markdown('<div class="animate__animated animate__shakeX">', unsafe_allow_html=True)
         pesan_loop = h % 6
         if pesan_loop == 1:
-            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw! 🧐")
+            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw!")
         elif pesan_loop == 2:
-            st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER 😤")
+            st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER")
         elif pesan_loop == 3:
-            st.error(f"Klik ke-{h}: WOY MONYET! Ngaku aja napa! 🐒")
+            st.error(f"Klik ke-{h}: WOY MONYET! Ngaku aja napa!")
         elif pesan_loop == 4:
-            st.info(f"Klik ke-{h}: Tombol 'Nggak'-nya makin ciut tuh di pojok! Pencet 'Iya' yang raksasa! 💻😭")
+            st.info(f"Klik ke-{h}: Tombol 'Nggak'-nya makin ciut tuh di pojok! Pencet 'Iya' yang raksasa!")
         elif pesan_loop == 5:
-            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!? Tombol 'Nggak' hampir tak terlihat! 🫵🔥")
+            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!?")
         else:
-            st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombol 'Nggak'-nya udah mau ilang, mending ngaku! 🤣💀")
+            st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombol")
         st.markdown('</div>', unsafe_allow_html=True)
 
 # 3. HALAMAN UCAPAN
@@ -153,7 +159,7 @@ else:
     st.markdown('<div class="animate__animated animate__jackInTheBox mega-title">✨ HAPPY BIRTHDAY, PENDEK! ✨</div>', unsafe_allow_html=True)
 
     st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IaGqkVQit54xT6BUDj/giphy.gif", width=300)
+    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnFhajA5ZHZtbTA3MDc4eGp2NnEyYnRheGw5eWVhOTVscjBiY2JrbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WfaHuht7D5SSNfetTf/giphy.giff", width=300)
     st.markdown("""
     <p class="mega-text">
     🎂 <b>Happy Birthday, Bsf! 🥳🎈</b> 🎂<br><br>
