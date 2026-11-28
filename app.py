@@ -52,9 +52,11 @@ st.markdown(f"""
         animation: floatSoft 5s ease-in-out infinite;
         transition: box-shadow 0.4s ease, transform 0.4s ease;
     }}
+    
     .glass-card:hover {{
         box-shadow: 0 14px 38px 0 rgba(255, 51, 102, 0.18);
     }}
+    
     .mega-title {{
         font-family: 'Poppins', sans-serif;
         font-size: 32px !important;
@@ -69,6 +71,7 @@ st.markdown(f"""
         margin-top: 10px;
         margin-bottom: 10px;
     }}
+    
     .mega-text {{
         font-family: 'Inter', sans-serif;
         font-size: 20px !important;
@@ -77,6 +80,7 @@ st.markdown(f"""
         text-align: center;
         line-height: 1.8;
     }}
+    
     /* Transisi halus untuk semua tombol */
     .stButton>button {{
         transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
