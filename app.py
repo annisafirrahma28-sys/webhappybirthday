@@ -88,10 +88,10 @@ st.markdown(f"""
 # 1. HALAMAN PALING DEPAN: ISI NAMA
 if st.session_state.tahap == "nama":
     st.markdown("<h3 style='text-align: center; color: #333333;'>Isi nama sendiri, jangan manja.</h3>", unsafe_allow_html=True)
-    nama = st.text_input("Nama", key="input_nama_Mutia", placeholder="Ketik nama lo...", label_visibility="collapsed")
+    nama = st.text_input("Nama", key="input_nama_mutia", placeholder="Ketik nama lo...", label_visibility="collapsed")
 
     if st.button("Masuk", use_container_width=True):
-        if nama.strip().lower() == "Mutia":
+        if nama.strip().lower() == "mutia":
             st.session_state.salah_nama = False
             st.session_state.tahap = "tanya"
             st.rerun()
