@@ -159,14 +159,17 @@ else:
     st.markdown('<div class="animate__animated animate__jackInTheBox mega-title">✨ HAPPY BIRTHDAY, PENDEK! ✨</div>', unsafe_allow_html=True)
 
     st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnFhajA5ZHZtbTA3MDc4eGp2NnEyYnRheGw5eWVhOTVscjBiY2JrbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WfaHuht7D5SSNfetTf/giphy.giff", width=300)
+    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnFhajA5ZHZtbTA3MDc4eGp2NnEyYnRheGw5eWVhOTVscjBiY2JrbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WfaHuht7D5SSNfetTf/giphy.gif", width=300)
     st.markdown("""
     <p class="mega-text">
-    🎂 <b>Happy Birthday, Bsf! 🥳🎈</b> 🎂<br><br>
-    Happy Birthday my dearest beloved best friend. 17 tahun astagaa, BUAT KTP WOY!! tapi gausah buru buru buat KTP nya sih, 
+    🎂 <b>Happy Birthday, Bsf!</b> 🎂<br><br>
+    HHHH nyampe jg sampai sini hohoho 
+    Happy Birthday my dearest beloved best friend.
+    sumoah gw effort loh ya buat nyah asli yh walau kaga bagus bagus amat anjir
+    wohooo lu udh 17 tahun astagaa, BUAT KTP WOY!! tapi gausah buru buru buat KTP nya sih, 
     nanti kamu tersadar kalau kamu ini WNI wkekekekek. Wish you all the best yahh kekasih Furuya Rei!! 
     OMG im lucky to meet you dah asli. Mungkin you lah alasan gw lahir ke bumi. pas dikasih 77 pertanyaan terselip pertanyaan 
-    ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf ✨<br><br>
+    ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh lha wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf ✨<br><br>
     <span style="font-size: 22px; color: #ff3366;"><b>🎁 Pertanyaan Terakhir: Kapan nih kita bertemu lagih? Ditunggu undangannya ya! 🍕🍰</b></span>
     </p>
     """, unsafe_allow_html=True)
