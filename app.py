@@ -1,9 +1,7 @@
-import streamlit as st
-
-# 0. GERBANG NAMA DI PALING ATAS (SEBELUM SETTING HALAMAN PREMIUM)
+# 0. SETTING HALAMAN SEKALI SAJA DI PALING ATAS
 st.set_page_config(
-    page_title="Verifikasi Nama",
-    page_icon="🔑",
+    page_title="Happy Birthday BSF! 🎂🎉",
+    page_icon="👑",
     layout="centered"
 )
 
@@ -11,22 +9,33 @@ if 'nama_ok' not in st.session_state:
     st.session_state.nama_ok = False
 if 'salah_nama' not in st.session_state:
     st.session_state.salah_nama = False
+if 'hitung' not in st.session_state:
+    st.session_state.hitung = 0
+if 'selesai' not in st.session_state:
+    st.session_state.selesai = False
 
+# HALAMAN PEMBUKA DI PALING ATAS: ISI NAMA DULU
 if not st.session_state.nama_ok:
-    st.write("Isi nama kamu dulu")
-    nama = st.text_input("Nama", placeholder="Ketik nama kamu...", label_visibility="collapsed")
-    if st.button("Masuk", use_container_width=True):
-        if nama.strip().lower() == "Mutia":
-            st.session_state.nama_ok = True
-            st.session_state.salah_nama = False
-            st.rerun()
-        else:
-            st.session_state.salah_nama = True
-            st.rerun()
+    st.markdown("<h3 style='text-align: center;'>Isi nama kamu dulu</h3>", unsafe_allow_html=True)
+
+    with st.form("form_nama", clear_on_submit=False):
+        nama = st.text_input("Nama", placeholder="Ketik nama kamu...", label_visibility="collapsed")
+        submit = st.form_submit_button("Masuk", use_container_width=True)
+
+        if submit:
+            if nama.strip().lower() == "keju":
+                st.session_state.nama_ok = True
+                st.session_state.salah_nama = False
+                st.rerun()
+            else:
+                st.session_state.salah_nama = True
+                st.rerun()
+
     if st.session_state.salah_nama:
         st.error("BAGUS! nama sendiri aja lupa")
-    st.stop()
 
+    st.stop()
+    
 # 1. SETTING HALAMAN PREMIUM
 st.set_page_config(
     page_title="Happy Birthday BSF! 🎂🎉", 
