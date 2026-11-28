@@ -1,5 +1,6 @@
 # 0. SETTING HALAMAN SEKALI SAJA DI PALING ATAS
-    st.set_page_config(
+
+ st.set_page_config(
     page_title="Happy Birthday BSF! 🎂🎉",
     page_icon="👑",
     layout="centered"
