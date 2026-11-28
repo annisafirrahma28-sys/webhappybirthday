@@ -20,25 +20,50 @@ padding_iya = 10 + (hitung_klik * 8)
 st.markdown(f"""
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
-    .stApp {{
-        background: linear-gradient(135deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
+    /* Background gradasi pastel bergerak pelan & smooth */
+    @keyframes gradientFlow {{
+        0% {{ background-position: 0% 50%; }}
+        50% {{ background-position: 100% 50%; }}
+        100% {{ background-position: 0% 50%; }}
     }}
+
+    /* Efek melayang halus untuk kartu kaca */
+    @keyframes floatSoft {{
+        0%, 100% {{ transform: translateY(0px); }}
+        50% {{ transform: translateY(-6px); }}
+    }}
+    
+    .stApp {{
+       background: linear-gradient(125deg, #fbcfe8, #e0e7ff, #fde68a, #f5d0fe, #bae6fd);
+        background-size: 350% 350%;
+        animation: gradientFlow 14s ease infinite;
+    }}
+    
     .glass-card {{
-        background: rgba(255, 255, 255, 0.45);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
-        backdrop-filter: blur(8.5px);
-        -webkit-backdrop-filter: blur(8.5px);
-        border-radius: 25px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.48);
+        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.14);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
         padding: 30px;
         text-align: center;
         margin-bottom: 25px;
+        animation: floatSoft 5s ease-in-out infinite;
+        transition: box-shadow 0.4s ease, transform 0.4s ease;
+    }}
+    .glass-card:hover {{
+        box-shadow: 0 14px 38px 0 rgba(255, 51, 102, 0.18);
     }}
     .mega-title {{
         font-family: 'Poppins', sans-serif;
         font-size: 32px !important;
         font-weight: 900;
-        color: #ff3366;
+        background: linear-gradient(90deg, #ff3366, #9333ea, #ec4899, #ff3366);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientFlow 6s linear infinite;
         text-align: center;
         text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
         margin-top: 10px;
@@ -52,6 +77,11 @@ st.markdown(f"""
         text-align: center;
         line-height: 1.8;
     }}
+    /* Transisi halus untuk semua tombol */
+    .stButton>button {{
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }}
+    
     div[data-testid="stColumn"]:nth-of-type(1) .stButton>button {{
         background-color: #ff3366 !important;
         color: white !important;
