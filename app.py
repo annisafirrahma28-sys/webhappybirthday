@@ -21,7 +21,7 @@ st.markdown(f"""
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
     .stApp {{
-        background: linear-gradient(135deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
+        background: linear-gradient(0deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
     }}
     .glass-card {{
         background: rgba(255, 255, 255, 0.45);
