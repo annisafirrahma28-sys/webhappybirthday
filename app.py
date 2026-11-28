@@ -151,10 +151,12 @@ st.markdown(f"""
 if 'nama_valid' not in st.session_state:
     st.session_state.nama_valid = False
 if 'salah_nama' not in st.session_state:
+    st.session_state.salah_nama = False
 if 'hitung' not in st.session_state:
     st.session_state.hitung = 0
 if 'selesai' not in st.session_state:
     st.session_state.selesai = False
+    
 # 0. HALAMAN PEMBUKA (CEK NAMA DI DEPAN)
 if not st.session_state.nama_valid:
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">🕵️ VERIFIKASI IDENTITAS 🕵️</div>', unsafe_allow_html=True)
