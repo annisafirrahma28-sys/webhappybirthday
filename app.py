@@ -1,4 +1,4 @@
-# 0. SETTING HALAMAN SEKALI SAJA DI PALING ATAS
+import streamlit as st
 
 st.set_page_config(
     page_title="Happy Birthday BSF! 🎂🎉",
@@ -6,63 +6,23 @@ st.set_page_config(
     layout="centered"
 )
 
-if 'nama_ok' not in st.session_state:
-    st.session_state.nama_ok = False
-if 'salah_nama' not in st.session_state:
-    st.session_state.salah_nama = False
-if 'hitung' not in st.session_state:
+if "tahap" not in st.session_state:
+    st.session_state.tahap = "nama"  # "nama" -> "tanya" -> "ucapan"
+if "hitung" not in st.session_state:
     st.session_state.hitung = 0
-if 'selesai' not in st.session_state:
-    st.session_state.selesai = False
+if "salah_nama" not in st.session_state:
+    st.session_state.salah_nama = False
 
-# HALAMAN PEMBUKA DI PALING ATAS: ISI NAMA DULU
-if not st.session_state.nama_ok:
-    st.markdown("<h3 style='text-align: center;'>Isi nama kamu dulu</h3>", unsafe_allow_html=True)
-
-    with st.form("form_nama", clear_on_submit=False):
-        nama = st.text_input("Nama", placeholder="Ketik nama kamu...", label_visibility="collapsed")
-        submit = st.form_submit_button("Masuk", use_container_width=True)
-
-        if submit:
-            if nama.strip().lower() == "keju":
-                st.session_state.nama_ok = True
-                st.session_state.salah_nama = False
-                st.rerun()
-            else:
-                st.session_state.salah_nama = True
-                st.rerun()
-
-    if st.session_state.salah_nama:
-        st.error("BAGUS! nama sendiri aja lupa")
-
-    st.stop()
-    
-# 1. SETTING HALAMAN PREMIUM
-st.set_page_config(
-    page_title="Happy Birthday BSF! 🎂🎉", 
-    page_icon="👑", 
-    layout="centered"
-)
-
-# Ambil jumlah klik "Nggak" saat ini
-hitung_klik = st.session_state.get('hitung', 0)
-
-# Ukuran font tombol "Iya" TERUS MEMBESAR tanpa batas
+hitung_klik = st.session_state.hitung
 font_size_iya = 18 + (hitung_klik * 6)
 padding_iya = 10 + (hitung_klik * 8)
 
-# 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS
 st.markdown(f"""
-    <!-- Load Animate.css untuk efek teks bergerak -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    
     <style>
-    /* Background gradasi mewah dreamy pastel */
     .stApp {{
         background: linear-gradient(135deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
     }}
-    
-    /* Wadah utama bergaya kaca transparan mewah (Glassmorphism) */
     .glass-card {{
         background: rgba(255, 255, 255, 0.45);
         box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
@@ -74,30 +34,24 @@ st.markdown(f"""
         text-align: center;
         margin-bottom: 25px;
     }}
-    
-    /* Judul Megah Animasi */
-    .mega-title {{ 
+    .mega-title {{
         font-family: 'Poppins', sans-serif;
-        font-size: 32px !important; 
-        font-weight: 900; 
-        color: #ff3366; 
+        font-size: 32px !important;
+        font-weight: 900;
+        color: #ff3366;
         text-align: center;
         text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
         margin-top: 10px;
         margin-bottom: 10px;
     }}
-    
-    /* Teks Narasi */
-    .mega-text {{ 
+    .mega-text {{
         font-family: 'Inter', sans-serif;
-        font-size: 20px !important; 
+        font-size: 20px !important;
         color: #333333;
         font-weight: 500;
-        text-align: center; 
+        text-align: center;
         line-height: 1.8;
     }}
-    
-    /* TOMBOL IYA (TERUS MEMBESAR TANPA BATAS) */
     div[data-testid="stColumn"]:nth-of-type(1) .stButton>button {{
         background-color: #ff3366 !important;
         color: white !important;
@@ -110,12 +64,9 @@ st.markdown(f"""
         animation: pulse infinite 2s;
         box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4) !important;
     }}
-    
     div[data-testid="stColumn"]:nth-of-type(1) .stButton>button:hover {{
         transform: scale(1.03) !important;
     }}
-    
-    /* TOMBOL NGGAK (TETAP KATA 'NGGAK', TAPI KOLOMNYA TERUS MENYUSUT) */
     div[data-testid="stColumn"]:nth-of-type(2) .stButton>button {{
         background-color: #ffffff !important;
         color: #777777 !important;
@@ -128,27 +79,36 @@ st.markdown(f"""
     </style>
     """, unsafe_allow_html=True)
 
-# 3. INITIALIZE STATE (Memori Klik)
-if 'hitung' not in st.session_state:
-    st.session_state.hitung = 0
-if 'selesai' not in st.session_state:
-    st.session_state.selesai = False
+# 1. HALAMAN PALING DEPAN: ISI NAMA
+if st.session_state.tahap == "nama":
+    st.markdown("<h3 style='text-align: center; color: #333333;'>Isi nama kamu dulu</h3>", unsafe_allow_html=True)
+    nama = st.text_input("Nama", key="input_nama_keju", placeholder="Ketik nama kamu...", label_visibility="collapsed")
 
-# 4. LOGIKA HALAMAN UTAMA
-if not st.session_state.selesai:
+    if st.button("Masuk", use_container_width=True):
+        if nama.strip().lower() == "keju":
+            st.session_state.salah_nama = False
+            st.session_state.tahap = "tanya"
+            st.rerun()
+        else:
+            st.session_state.salah_nama = True
+            st.rerun()
+
+    if st.session_state.salah_nama:
+        st.error("BAGUS! nama sendiri aja lupa")
+
+# 2. HALAMAN PERTANYAAN UTAMA
+elif st.session_state.tahap == "tanya":
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">👑 sweet seventeen 👑</div>', unsafe_allow_html=True)
-    
+
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
     st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif", use_container_width=True)
     st.markdown('<p class="mega-text">Denger-denger hari ini ada yang jatah umurnya berkurang nih... <br><b>Kamu yang ulang tahun hari ini kan? 👀</b></p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
-    # --- EFEK KOLOM DINAMIS: TOMBOL IYA MEMBESAR, KOLOM NGGAK MENYUSUT TERUS ---
     lebar_iya = 1 + (st.session_state.hitung * 0.6)
     lebar_nggak = max(1 - (st.session_state.hitung * 0.15), 0.15)
-    
     col1, col2 = st.columns([lebar_iya, lebar_nggak])
-    
+
     with col1:
         teks_iya = "Iya"
         if st.session_state.hitung >= 2:
@@ -157,23 +117,20 @@ if not st.session_state.selesai:
             teks_iya = "IYA KOK, UDAH PENCET AJA! 🫵"
         if st.session_state.hitung >= 6:
             teks_iya = "PENCET INI ATAU GUE NGAMBEK! 🔥"
-            
+
         if st.button(teks_iya, use_container_width=True):
-            st.session_state.selesai = True
+            st.session_state.tahap = "ucapan"
             st.rerun()
-            
+
     with col2:
         if st.button("Nggak", use_container_width=True):
             st.session_state.hitung += 1
-            st.rerun() 
+            st.rerun()
 
-    # REAKSI MENGELAK BERPUTAR (LOOPING)
     if st.session_state.hitung > 0:
         h = st.session_state.hitung
         st.markdown('<div class="animate__animated animate__shakeX">', unsafe_allow_html=True)
-        
         pesan_loop = h % 6
-        
         if pesan_loop == 1:
             st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw! 🧐")
         elif pesan_loop == 2:
@@ -186,16 +143,15 @@ if not st.session_state.selesai:
             st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!? Tombol 'Nggak' hampir tak terlihat! 🫵🔥")
         else:
             st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombol 'Nggak'-nya udah mau ilang, mending ngaku! 🤣💀")
-            
         st.markdown('</div>', unsafe_allow_html=True)
 
-# 5. LOGIKA HALAMAN KEJUTAN (SETELAH KLIK IYA)
+# 3. HALAMAN UCAPAN
 else:
     st.balloons()
     st.snow()
-    
+
     st.markdown('<div class="animate__animated animate__jackInTheBox mega-title">✨ HAPPY BIRTHDAY, PENDEK! ✨</div>', unsafe_allow_html=True)
-    
+
     st.markdown('<div class="glass-card animate__animated animate__fadeInUp">', unsafe_allow_html=True)
     st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/IaGqkVQit54xT6BUDj/giphy.gif", width=300)
     st.markdown("""
@@ -209,10 +165,9 @@ else:
     </p>
     """, unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
-    
+
     if st.button("Ulangi Kemegahan 🔄", use_container_width=True):
-        st.session_state.nama_ok = False
-        st.session_state.salah_nama = False
+        st.session_state.tahap = "nama"
         st.session_state.hitung = 0
-        st.session_state.selesai = False
+        st.session_state.salah_nama = False
         st.rerun()
