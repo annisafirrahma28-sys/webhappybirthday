@@ -1,24 +1,32 @@
 import streamlit as st
-import random
 
-# 0. HALAMAN PEMBUKA (CEK NAMA DI DEPAN)
-if not st.session_state.nama_valid:
-    st.markdown('<div class="animate__animated animate__fadeInDown mega-title">🕵️ VERIFIKASI IDENTITAS 🕵️</div>', unsafe_allow_html=True)
-    
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.markdown('<p class="mega-text">Sebelum masuk, ketik dulu nama kamu di bawah ini! <br><b>Siapa nama kamu? 🤔</b></p>', unsafe_allow_html=True)
-    
-    input_nama = st.text_input("Masukkan nama kamu:", placeholder="Ketik nama di sini...")
-    
-    if st.button("Masuk 🚀", use_container_width=True):
-        if input_nama.strip().lower() == "Mutia Rahmani Aqsa":
-            st.session_state.nama_valid = True
+# 0. GERBANG NAMA DI PALING ATAS (SEBELUM SETTING HALAMAN PREMIUM)
+st.set_page_config(
+    page_title="Verifikasi Nama",
+    page_icon="🔑",
+    layout="centered"
+)
+
+if 'nama_ok' not in st.session_state:
+    st.session_state.nama_ok = False
+if 'salah_nama' not in st.session_state:
+    st.session_state.salah_nama = False
+
+if not st.session_state.nama_ok:
+    st.write("Isi nama kamu dulu")
+    nama = st.text_input("Nama", placeholder="Ketik nama kamu...", label_visibility="collapsed")
+    if st.button("Masuk", use_container_width=True):
+        if nama.strip().lower() == "Mutia":
+            st.session_state.nama_ok = True
             st.session_state.salah_nama = False
             st.rerun()
         else:
             st.session_state.salah_nama = True
             st.rerun()
-            
+    if st.session_state.salah_nama:
+        st.error("BAGUS! nama sendiri aja lupa")
+    st.stop()
+
 # 1. SETTING HALAMAN PREMIUM
 st.set_page_config(
     page_title="Happy Birthday BSF! 🎂🎉", 
@@ -30,17 +38,10 @@ st.set_page_config(
 hitung_klik = st.session_state.get('hitung', 0)
 
 # Ukuran font tombol "Iya" TERUS MEMBESAR tanpa batas
-font_size_iya = 10 + (hitung_klik * 6)
+font_size_iya = 18 + (hitung_klik * 6)
 padding_iya = 10 + (hitung_klik * 8)
 
-# Ukuran tombol "Nggak" MAKIN MENYUSUT KECIL
-font_size_nggak = max(18 - (hitung_klik * 2), 6)
-padding_nggak = max(10 - (hitung_klik * 1), 2)
-
-# Hitung level emosi/kemarahan web dari 0% sampai 100% (nambah 10% tiap klik)
-level_emosi = min(hitung_klik * 10, 100)
-
-# 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS UNTUK TOMBOL IYA
+# 2. MENYUNTIKKAN ANIMATE.CSS DAN CSS DINAMIS
 st.markdown(f"""
     <!-- Load Animate.css untuk efek teks bergerak -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
@@ -48,7 +49,7 @@ st.markdown(f"""
     <style>
     /* Background gradasi mewah dreamy pastel */
     .stApp {{
-        background: linear-gradient(35deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
+        background: linear-gradient(135deg, #fbcfe8 0%, #e0e7ff 50%, #fde68a 100%);
     }}
     
     /* Wadah utama bergaya kaca transparan mewah (Glassmorphism) */
@@ -75,20 +76,7 @@ st.markdown(f"""
         margin-top: 10px;
         margin-bottom: 10px;
     }}
-
-    /* Subtitle Badge Rame */
-    .badge-info {{
-        display: inline-block;
-        background: #ff3366;
-        color: white;
-        padding: 5px 15px;
-        border-radius: 20px;
-        font-weight: bold;
-        font-size: 14px;
-        margin-bottom: 15px;
-        box-shadow: 0 4px 10px rgba(255,51,102,0.3);
-    }}
-
+    
     /* Teks Narasi */
     .mega-text {{ 
         font-family: 'Inter', sans-serif;
@@ -97,34 +85,6 @@ st.markdown(f"""
         font-weight: 500;
         text-align: center; 
         line-height: 1.8;
-    }}
-
-    /* KOTAK METERAN EMOSI KUSTOM */
-    .emotion-box {{
-        background: rgba(255, 255, 255, 0.6);
-        border-radius: 15px;
-        padding: 15px;
-        margin-bottom: 20px;
-        border: 2px solid #ff3366;
-        box-shadow: 0 4px 15px rgba(255, 51, 102, 0.2);
-    }}
-    
-    .emotion-bar-container {{
-        width: 100%;
-        background-color: #e0e0e0;
-        border-radius: 20px;
-        height: 22px;
-        overflow: hidden;
-        margin-top: 8px;
-        box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
-    }}
-    
-    .emotion-bar-fill {{
-        width: {level_emosi}%;
-        height: 100%;
-        background: linear-gradient(90deg, #ff9a9e 0%, #ff3366 100%);
-        border-radius: 20px;
-        transition: width 0.4s ease-in-out;
     }}
     
     /* TOMBOL IYA (TERUS MEMBESAR TANPA BATAS) */
@@ -145,87 +105,55 @@ st.markdown(f"""
         transform: scale(1.03) !important;
     }}
     
-    /* TOMBOL NGGAK (STANDAR TAPI KOLOMNYA MENYUSUT) */
+    /* TOMBOL NGGAK (TETAP KATA 'NGGAK', TAPI KOLOMNYA TERUS MENYUSUT) */
     div[data-testid="stColumn"]:nth-of-type(2) .stButton>button {{
         background-color: #ffffff !important;
         color: #777777 !important;
         border: 1px solid #cccccc !important;
         border-radius: 50px !important;
         font-weight: bold !important;
-        font-size: 18px !important;
-        padding: 10px 15px !important;
-        transition: all 0.3s ease !important;
-        animation: pulse infinite 2s;
-        box-shadow: 0 4px 15px rgba(255, 51, 102, 0.4) !important;
-    }}
-    
-    div[data-testid="stColumn"]:nth-of-type(2) .stButton>button:hover {{
-        transform: scale(1.03) !important;
+        font-size: 16px !important;
+        padding: 8px 12px !important;
     }}
     </style>
     """, unsafe_allow_html=True)
 
-# 3. INITIALIZE STATE (Memori Halaman, Nama & Klik)
-if 'nama_valid' not in st.session_state:
-    st.session_state.nama_valid = False
-if 'salah_nama' not in st.session_state:
-    st.session_state.salah_nama = False
+# 3. INITIALIZE STATE (Memori Klik)
 if 'hitung' not in st.session_state:
     st.session_state.hitung = 0
 if 'selesai' not in st.session_state:
     st.session_state.selesai = False
-            
-    if st.session_state.salah_nama:
-        st.markdown('<div class="animate__animated animate__shakeX">', unsafe_allow_html=True)
-        st.error("BAGUS! nama sendiri aja lupa")
-        st.markdown('</div>', unsafe_allow_html=True)
-        
-    st.markdown('</div>', unsafe_allow_html=True)
-    
+
 # 4. LOGIKA HALAMAN UTAMA
 if not st.session_state.selesai:
-    st.markdown("""
-        <marquee behavior="scroll" direction="left" style="background: #ff3366; color: white; font-weight: bold; padding: 6px; border-radius: 10px; margin-bottom: 15px;">
-            🚨 PERHATIAN: ADA YANG ULANG TAHUN HARI INI! DILARANG KERAS MENGELAK ATAU MEMENCET TOMBOL NGGAK! 🚨 WAKTUNYA HURU-HARA SWEET SEVENTEEN 👑✨
-        </marquee>
-    """, unsafe_allow_html=True)
-
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">👑 sweet seventeen 👑</div>', unsafe_allow_html=True)
-    st.markdown('<div style="text-align: center;"><span class="party-badge">✨ SPESIAL 7 DESEMBER • MUTIA RAHMANI AQSA ✨</span></div>', unsafe_allow_html=True)
-
+    
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZ216aXE0MW5vNjZudzBnZXpzdnhzbmE1emN6ZGtwcGlwcDdtOWg2eSZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OqKrj1ARvDxne2oqFT/giphy.gif", use_container_width=True)
-    st.markdown('<p class="mega-text">pacarny furuyA rei ultah hhh <br><b>lu bukan pacarny furuya rei? 👀</b></p>', unsafe_allow_html=True)
+    st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnU1dTRneTI5ZHRkZXFlbGV5czZxY25sZ2p4MmNobnF4aGR0eDFmNyZlcD12MV9naWZzX3NlYXJjaCZjdD1n/QsomqbDcRm9xMFxJMu/giphy.gif", use_container_width=True)
+    st.markdown('<p class="mega-text">Denger-denger hari ini ada yang jatah umurnya berkurang nih... <br><b>Kamu yang ulang tahun hari ini kan? 👀</b></p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
-    # --- EFEK KOLOM DINAMIS: TOMBOL IYA MEMBESAR, TOMBOL NGGAK MENYUSUT ---
+    # --- EFEK KOLOM DINAMIS: TOMBOL IYA MEMBESAR, KOLOM NGGAK MENYUSUT TERUS ---
+    lebar_iya = 1 + (st.session_state.hitung * 0.6)
+    lebar_nggak = max(1 - (st.session_state.hitung * 0.15), 0.15)
     
-    col1, col2 = st.columns(2)
+    col1, col2 = st.columns([lebar_iya, lebar_nggak])
     
     with col1:
         teks_iya = "Iya"
         if st.session_state.hitung >= 2:
-            teks_iya = "Iya, Ngaku deh!"
-        if st.session_state.hitung >= 3:
-            teks_iya = "IYA KOK, UDAH PENCET AJA!"
+            teks_iya = "Iya, Ngaku deh! 😭"
         if st.session_state.hitung >= 4:
-            teks_iya = "PENCET INI ATAU GUE NGAMBEK!"
-        if st.session_state.hitung >= 5:
-            teks_iya = "GW BENCI LU BGT!"
+            teks_iya = "IYA KOK, UDAH PENCET AJA! 🫵"
         if st.session_state.hitung >= 6:
-            teks_iya = "BENCI!"
+            teks_iya = "PENCET INI ATAU GUE NGAMBEK! 🔥"
             
         if st.button(teks_iya, use_container_width=True):
             st.session_state.selesai = True
             st.rerun()
             
     with col2:
-        # Teks tombol "Nggak" ikut menyusut makin pendek seiring seringnya diklik
-        teks_nggak = "Nggak"
-        if st.session_state.hitung >= 2:
-            teks_nggak = "Gak"
-            
-        if st.button(teks_nggak, use_container_width=True):
+        if st.button("Nggak", use_container_width=True):
             st.session_state.hitung += 1
             st.rerun() 
 
@@ -237,17 +165,17 @@ if not st.session_state.selesai:
         pesan_loop = h % 6
         
         if pesan_loop == 1:
-            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw!")
+            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw! 🧐")
         elif pesan_loop == 2:
             st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER 😤")
         elif pesan_loop == 3:
-            st.error(f"Klik ke-{h}: WOY MONYET!")
+            st.error(f"Klik ke-{h}: WOY MONYET! Ngaku aja napa! 🐒")
         elif pesan_loop == 4:
-            st.info(f"Klik ke-{h}: Tombol 'Nggak'-nya udah mau ilang tuh di pojok! Pencet 'Iya' yang raksasa!")
+            st.info(f"Klik ke-{h}: Tombol 'Nggak'-nya makin ciut tuh di pojok! Pencet 'Iya' yang raksasa! 💻😭")
         elif pesan_loop == 5:
-            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!?")
+            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!? Tombol 'Nggak' hampir tak terlihat! 🫵🔥")
         else:
-            st.warning(f"Klik ke-{h}: Ngeyel mulu LOH!")
+            st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombol 'Nggak'-nya udah mau ilang, mending ngaku! 🤣💀")
             
         st.markdown('</div>', unsafe_allow_html=True)
 
@@ -273,7 +201,7 @@ else:
     st.markdown('</div>', unsafe_allow_html=True)
     
     if st.button("Ulangi Kemegahan 🔄", use_container_width=True):
-        st.session_state.nama_valid = False
+        st.session_state.nama_ok = False
         st.session_state.salah_nama = False
         st.session_state.hitung = 0
         st.session_state.selesai = False
