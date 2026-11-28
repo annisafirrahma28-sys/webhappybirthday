@@ -148,7 +148,7 @@ elif st.session_state.tahap == "tanya":
         elif pesan_loop == 5:
             st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!?")
         else:
-            st.warning(f"Klik ke-{h}: Ngeyel mulu! Tombol")
+            st.warning(f"Klik ke-{h}: Ngeyel mulu!")
         st.markdown('</div>', unsafe_allow_html=True)
 
 # 3. HALAMAN UCAPAN
@@ -163,14 +163,18 @@ else:
     st.markdown("""
     <p class="mega-text">
     🎂 <b>Happy Birthday, Bsf!</b> 🎂<br><br>
-    HHHH nyampe jg sampai sini hohoho 
-    Happy Birthday my dearest beloved best friend.
-    sumoah gw effort loh ya buat nyah asli yh walau kaga bagus bagus amat anjir
-    wohooo lu udh 17 tahun astagaa, BUAT KTP WOY!! tapi gausah buru buru buat KTP nya sih, 
-    nanti kamu tersadar kalau kamu ini WNI wkekekekek. Wish you all the best yahh kekasih Furuya Rei!! 
+    HHHH akhirnya nyampe sini jg hohoho
+    Happy Birthday ya my dearest beloved best friend..
+    sumoah gw effort loh ya buat nyah asli, yh walau kaga bagus bagus amat anjir karna ilmu gw yg terbatas :V
+    wohooo finally akhirnya lu udh 17 tahun ya astagaa, anjrit ini kah rasanya seperti melihat anak gw tumbuh besar huhuhuhu
+    😭😭😭noo anak gwww udah gedee. gw jdi teringat saat lu pertama kali bisa jalan pake kaki huhuhu perasaan bru kemarin lho 😭😭😭🥺
+    gw jg teringat saat pertama kali lu bisa makan nasi dan mengantarkan lu masuk sekolah pertama kali huhu😭 dunia cepat sekali ya dik😭😭😭😭
+    😹😹😹😹☝🏼semua berubah kecuali tinggi nya ☝🏼😹😹😹😹
+    gw bercanda loh ya😹😹😹
     OMG im lucky to meet you dah asli. Mungkin you lah alasan gw lahir ke bumi. pas dikasih 77 pertanyaan terselip pertanyaan 
-    ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh lha wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf ✨<br><br>
-    <span style="font-size: 22px; color: #ff3366;"><b>🎁 Pertanyaan Terakhir: Kapan nih kita bertemu lagih? Ditunggu undangannya ya! 🍕🍰</b></span>
+    ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh lha wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf
+    tapi asli lho kayaknya gitu 😹😹😹☝🏼✨<br><br>
+    <span style="font-size: 22px; color: #ff3366;"><b>🎁 Pertanyaan Terakhir: Kapan nih kita bertemu lagih? Ditunggu undangannya ya!💘💘</b></span>
     </p>
     """, unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
