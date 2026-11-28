@@ -2,7 +2,7 @@ import streamlit as st
 import random
 
 # 0. HALAMAN PEMBUKA (CEK NAMA DI DEPAN)
-    if not st.session_state.nama_valid:
+if not st.session_state.nama_valid:
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">🕵️ VERIFIKASI IDENTITAS 🕵️</div>', unsafe_allow_html=True)
     
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
