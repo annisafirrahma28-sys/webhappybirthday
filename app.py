@@ -35,7 +35,7 @@ st.markdown(f"""
         margin-bottom: 25px;
     }}
     .mega-title {{
-        font-family: 'Poppins', sans-serif;
+        font-family: 'Fredoka', sans-serif;
         font-size: 32px !important;
         font-weight: 900;
         color: #ff3366;
@@ -45,7 +45,7 @@ st.markdown(f"""
         margin-bottom: 10px;
     }}
     .mega-text {{
-        font-family: 'Inter', sans-serif;
+        font-family: 'Playfair Display', sans-serif;
         font-size: 20px !important;
         color: #333333;
         font-weight: 500;
