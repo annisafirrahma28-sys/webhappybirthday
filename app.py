@@ -138,17 +138,17 @@ elif st.session_state.tahap == "tanya":
         st.markdown('<div class="animate__animated animate__shakeX">', unsafe_allow_html=True)
         pesan_loop = h % 6
         if pesan_loop == 1:
-            st.warning(f"Klik ke-{h}: Masa sih salah? lu jgn meragukan gw!")
+            st.warning(f"Masa sih salah? lu jgn meragukan gw!")
         elif pesan_loop == 2:
-            st.error(f"Klik ke-{h}: SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER")
+            st.error(f"SYIT! JGN MERAGUKAN INGATAN GW! INGAT KOK GW 7 DESEMBER")
         elif pesan_loop == 3:
-            st.error(f"Klik ke-{h}: WOY MONYET! Ngaku aja napa!")
+            st.error(f"WOY MONYET! Ngaku aja napa!")
         elif pesan_loop == 4:
-            st.info(f"Klik ke-{h}: Tombol 'Nggak'-nya makin ciut tuh di pojok! Pencet 'Iya' yang raksasa!")
+            st.info(f"Tombol 'Nggak'-nya makin ciut tuh di pojok! Pencet 'Iya' yang raksasa!")
         elif pesan_loop == 5:
-            st.info(f"Klik ke-{h}: PENCET TOMBOL SEBELAH GAK!?")
+            st.info(f"PENCET TOMBOL SEBELAH GAK!?")
         else:
-            st.warning(f"Klik ke-{h}: Ngeyel mulu!")
+            st.warning(f"Ngeyel mulu!")
         st.markdown('</div>', unsafe_allow_html=True)
 
 # 3. HALAMAN UCAPAN
