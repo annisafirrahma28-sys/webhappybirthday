@@ -1,6 +1,24 @@
 import streamlit as st
 import random
 
+# 0. HALAMAN PEMBUKA (CEK NAMA DI DEPAN)
+if not st.session_state.nama_valid:
+    st.markdown('<div class="animate__animated animate__fadeInDown mega-title">🕵️ VERIFIKASI IDENTITAS 🕵️</div>', unsafe_allow_html=True)
+    
+    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
+    st.markdown('<p class="mega-text">Sebelum masuk, ketik dulu nama kamu di bawah ini! <br><b>Siapa nama kamu? 🤔</b></p>', unsafe_allow_html=True)
+    
+    input_nama = st.text_input("Masukkan nama kamu:", placeholder="Ketik nama di sini...")
+    
+    if st.button("Masuk 🚀", use_container_width=True):
+        if input_nama.strip().lower() == "Mutia Rahmani Aqsa":
+            st.session_state.nama_valid = True
+            st.session_state.salah_nama = False
+            st.rerun()
+        else:
+            st.session_state.salah_nama = True
+            st.rerun()
+            
 # 1. SETTING HALAMAN PREMIUM
 st.set_page_config(
     page_title="Happy Birthday BSF! 🎂🎉", 
@@ -156,24 +174,6 @@ if 'hitung' not in st.session_state:
     st.session_state.hitung = 0
 if 'selesai' not in st.session_state:
     st.session_state.selesai = False
-    
-# 0. HALAMAN PEMBUKA (CEK NAMA DI DEPAN)
-if not st.session_state.nama_valid:
-    st.markdown('<div class="animate__animated animate__fadeInDown mega-title">🕵️ VERIFIKASI IDENTITAS 🕵️</div>', unsafe_allow_html=True)
-    
-    st.markdown('<div class="glass-card">', unsafe_allow_html=True)
-    st.markdown('<p class="mega-text">Sebelum masuk, ketik dulu nama kamu di bawah ini! <br><b>Siapa nama kamu? 🤔</b></p>', unsafe_allow_html=True)
-    
-    input_nama = st.text_input("Masukkan nama kamu:", placeholder="Ketik nama di sini...")
-    
-    if st.button("Masuk 🚀", use_container_width=True):
-        if input_nama.strip().lower() == "Mutia Rahmani Aqsa":
-            st.session_state.nama_valid = True
-            st.session_state.salah_nama = False
-            st.rerun()
-        else:
-            st.session_state.salah_nama = True
-            st.rerun()
             
     if st.session_state.salah_nama:
         st.markdown('<div class="animate__animated animate__shakeX">', unsafe_allow_html=True)
