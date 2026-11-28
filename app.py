@@ -195,14 +195,6 @@ if not st.session_state.selesai:
         teks_nggak = "Nggak"
         if st.session_state.hitung >= 2:
             teks_nggak = "Gak"
-        if st.session_state.hitung >= 3:
-            teks_nggak = "ih"
-        if st.session_state.hitung >= 4:
-            teks_nggak = "HOY"
-        if st.session_state.hitung >= 5:
-            teks_nggak = "JANGAN JAHAT"
-        if st.session_state.hitung >= 6:
-            teks_nggak = "HEH"
             
         if st.button(teks_nggak, use_container_width=True):
             st.session_state.hitung += 1
