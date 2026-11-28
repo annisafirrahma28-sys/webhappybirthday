@@ -35,10 +35,10 @@ st.markdown(f"""
         margin-bottom: 25px;
     }}
     .mega-title {{
-        font-family: 'Fredoka', sans-serif;
+        font-family: 'Fredoka', sans-serif !important ;
         font-size: 32px !important;
-        font-weight: 900;
-        color: #ff3366;
+        font-weight: 700;
+        color: #ff95b0;
         text-align: center;
         text-shadow: 3px 3px 6px rgba(0,0,0,0.15);
         margin-top: 10px;
@@ -47,10 +47,10 @@ st.markdown(f"""
     .mega-text {{
         font-family: 'Playfair Display', sans-serif;
         font-size: 20px !important;
-        color: #333333;
+        color: #292929;
         font-weight: 500;
         text-align: center;
-        line-height: 1.8;
+        line-height: 1.75;
     }}
     div[data-testid="stColumn"]:nth-of-type(1) .stButton>button {{
         background-color: #ff3366 !important;
