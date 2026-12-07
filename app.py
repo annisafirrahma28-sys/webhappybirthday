@@ -119,8 +119,6 @@ if st.session_state.tahap == "nama":
             st.error("Yaudh deh, hint nya, nama lu + nama singkatan belakang lu")
         elif s >= 8:
             st.error("YA ALLAHHH, misal nama nya Kaito Kuroba jadi Kaito K. berarti kalo LU APA!!!")
-            
-            st.warning(f"{teks_extra[(s - 4) % len(teks_extra)]}")
 
 # 2. HALAMAN PERTANYAAN UTAMA
 elif st.session_state.tahap == "tanya":
