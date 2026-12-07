@@ -103,7 +103,7 @@ if st.session_state.tahap == "nama":
                 st.rerun()
                 
     s = st.session_state.salah_nama
-    if s > 0:
+    if s > 1:
         st.error("BAGUS! nama sendiri aja lupa")
         if s == 2:
             st.error("Lu udah 17 tahun dan gak hafal nama sendiri?? hebat")
