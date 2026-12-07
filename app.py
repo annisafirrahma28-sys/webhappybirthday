@@ -106,7 +106,7 @@ if st.session_state.tahap == "nama":
     if s > 0:
         st.error("BAGUS! nama sendiri aja lupa")
         if s == 2:
-            st.warning("Lu udah 17 tahun dan gak hafal nama sendiri?? hebat")
+            st.error("Lu udah 17 tahun dan gak hafal nama sendiri?? hebat")
         elif s == 3:
             st.error("Masih gabisa nebak nama sendiri??")
         elif s >= 4:
