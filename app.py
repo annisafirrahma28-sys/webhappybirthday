@@ -94,7 +94,7 @@ if st.session_state.tahap == "nama":
         masuk = st.form_submit_button("Masuk", use_container_width=True)
 
         if masuk:
-            if nama.strip().lower() == "namaku mutia r.a":
+            if nama.strip().lower() == "mutia r.a":
                 st.session_state.salah_nama = 0
                 st.session_state.tahap = "tanya"
                 st.rerun()
@@ -110,12 +110,17 @@ if st.session_state.tahap == "nama":
         elif s == 3:
             st.error("Masih gabisa nebak nama sendiri??")
         elif s >= 4:
-            teks_extra = [
-                "Coba ingat ingat sendiri anjir!",
-                "Si bego gabisa tau nama sendiri",
-                "HHH yaudah hint deh. nama depan + nama singkatan belakang. misal gua Annisa F.N.F. berarti lu apa, dah tuh"
-            ]
-            st.warning(f"Salah ke-{s}: {teks_extra[(s - 4) % len(teks_extra)]}")
+            st.error("Yah monkey, nama sendiri aja salah mencet terus")
+        elif s >= 5:
+            st.error("Kata gua buka kartu keluarga lu kalo nama sendiri aja lupa")
+        elif s >= 6:
+            st.error("Ya Allah nama lu sendiri LOH")
+        elif s >= 7:
+            st.error("Yaudh deh, hint nya, nama lu + nama singkatan belakang lu")
+        elif s >= 8:
+            st.error("YA ALLAHHH, misal nama nya Kaito Kuroba jadi Kaito K. berarti kalo LU APA!!!")
+            
+            st.warning(f"{teks_extra[(s - 4) % len(teks_extra)]}")
 
 # 2. HALAMAN PERTANYAAN UTAMA
 elif st.session_state.tahap == "tanya":
