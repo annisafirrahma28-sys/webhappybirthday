@@ -103,25 +103,22 @@ if st.session_state.tahap == "nama":
                 st.rerun()
 
     s = st.session_state.salah_nama
-    if s > 0:
-        # 8 omelan bertahap + looping pakai sisa bagi (s - 1) % 8 kalau lebih dari 8 kali
-        level_salah = ((s - 1) % 8) + 1
-        if level_salah == 1:
-            st.error("BAGUS! nama sendiri aja lupa")
-        elif level_salah == 2:
-            st.warning(f"Salah ke-{s}: Hebat! masih salah")
-        elif level_salah == 3:
-            st.error(f"Salah ke-{s}: Udah 3 kali dan masih salah, gua ga yakin ini temen gua yang buka")
-        elif level_salah == 4:
-            st.warning(f"Salah ke-{s}: YA ALLAH NAMA SENDIRI LOH!!")
-        elif level_salah == 5:
-            st.error(f"Salah ke-{s}: Gua ragu ini temen gua apa bukan yang bukan")
-        elif level_salah == 6:
-            st.warning(f"Salah ke-{s}: Coba lu inget inget deh nama lu kalo di nametag apaan")
-        elif level_salah == 7:
-            st.error(f"Salah ke-{s}: YA ALLAH, NAMA LU LOH! NAMA LU!BUKA LAGI BAJU SEKOLAH LU!")
-        elif level_salah == 8:
-            st.warning(f"Salah ke-{s}: Aduh capek gua monyet udah lah gajadi aja")
+    if s == 1:
+        st.error("BAGUS! nama sendiri aja lupa")
+    elif s == 2:
+        st.warning("Hebat! masih salah")
+    elif s == 3:
+        st.error("Udah 3 kali dan masih salah, GOOD! masih 17 tahun dan LUPA NAMA SENDIRI!")
+    elif s == 4:
+        st.warning("YA ALLAH NAMA LU SENDIRI LOH!")
+    elif s == 5:
+        st.error("Ngetik nama lu sendiri aja susah ya?")
+    elif s == 6:
+        st.warning("HADEH!INI BUKAN TEMEN GUA KAH YANG BUKA?")
+    elif s == 7:
+        st.error("Coba lu inget inget deh nama lu kalo di nametag apaan")
+    elif s >= 8:
+        st.warning(f"CAPEK DAH, GAJADI AJA DEH GAJADI")
             
 # 2. HALAMAN PERTANYAAN UTAMA
 elif st.session_state.tahap == "tanya":
