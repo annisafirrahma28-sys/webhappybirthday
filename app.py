@@ -87,10 +87,10 @@ st.markdown(f"""
 
 # 1. HALAMAN PALING DEPAN: ISI NAMA
 if st.session_state.tahap == "nama":
-    st.markdown("<h3 style='text-align: center; color: #333333; font-family: Fredoka, sans-serif;'>Isi nama sendiri, jangan manja. Udah gede juga</h3>", unsafe_allow_html=True)
+    st.markdown("<h3 style='text-align: center; color: #333333; font-family: Fredoka, sans-serif;'>Isi nama sendiri. Jangan manja, udah 17 tahun juga.</h3>", unsafe_allow_html=True)
 
     with st.form("form_mutia"):
-        nama = st.text_input("Nama", placeholder="Ketik nama lo...", label_visibility="collapsed")
+        nama = st.text_input("Nama", placeholder="Ketik nama sendiri, jangan nama orang lain", label_visibility="collapsed")
         masuk = st.form_submit_button("Masuk", use_container_width=True)
 
         if masuk:
@@ -101,25 +101,28 @@ if st.session_state.tahap == "nama":
             else:
                 st.session_state.salah_nama += 1
                 st.rerun()
-                
-    s = st.session_state.salah_nama
-    if s > 1:
-        st.error("BAGUS! nama sendiri aja lupa")
-        if s == 2:
-            st.error("Lu udah 17 tahun dan gak hafal nama sendiri?? hebat")
-        elif s == 3:
-            st.error("Masih gabisa nebak nama sendiri??")
-        elif s >= 4:
-            st.error("Yah monkey, nama sendiri aja salah mencet terus")
-        elif s >= 5:
-            st.error("Kata gua buka kartu keluarga lu kalo nama sendiri aja lupa")
-        elif s >= 6:
-            st.error("Ya Allah nama lu sendiri LOH")
-        elif s >= 7:
-            st.error("Yaudh deh, hint nya, nama lu + nama singkatan belakang lu")
-        elif s >= 8:
-            st.error("YA ALLAHHH, misal nama nya Kaito Kuroba jadi Kaito K. berarti kalo LU APA!!!")
 
+    s = st.session_state.salah_nama
+    if s > 0:
+        # 8 omelan bertahap + looping pakai sisa bagi (s - 1) % 8 kalau lebih dari 8 kali
+        level_salah = ((s - 1) % 8) + 1
+        if level_salah == 1:
+            st.error("BAGUS! nama sendiri aja lupa")
+        elif level_salah == 2:
+            st.warning(f"Salah ke-{s}: Hebat! masih salah")
+        elif level_salah == 3:
+            st.error(f"Salah ke-{s}: Udah 3 kali dan masih salah, gua ga yakin ini temen gua yang buka")
+        elif level_salah == 4:
+            st.warning(f"Salah ke-{s}: YA ALLAH NAMA SENDIRI LOH!!")
+        elif level_salah == 5:
+            st.error(f"Salah ke-{s}: Gua ragu ini temen gua apa bukan yang bukan")
+        elif level_salah == 6:
+            st.warning(f"Salah ke-{s}: Coba lu inget inget deh nama lu kalo di nametag apaan")
+        elif level_salah == 7:
+            st.error(f"Salah ke-{s}: YA ALLAH, NAMA LU LOH! NAMA LU!BUKA LAGI BAJU SEKOLAH LU!")
+        elif level_salah == 8:
+            st.warning(f"Salah ke-{s}: Aduh capek gua monyet udah lah gajadi aja")
+            
 # 2. HALAMAN PERTANYAAN UTAMA
 elif st.session_state.tahap == "tanya":
     st.markdown('<div class="animate__animated animate__fadeInDown mega-title">👑 sweet seventeen 👑</div>', unsafe_allow_html=True)
