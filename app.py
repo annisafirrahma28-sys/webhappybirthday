@@ -192,7 +192,9 @@ else:
     😭😭😭noo anak gwww udah gedee. gw jdi teringat saat lu pertama kali bisa jalan pake kaki huhuhu perasaan bru kemarin lho 😭😭😭🥺
     gw jg teringat saat pertama kali lu bisa makan nasi dan masuk sekolah pertama kali huhu😭 dunia cepat sekali ya dik😭😭😭😭
     OMG im lucky to meet you dah asli. Mungkin you lah alasan gw lahir ke bumi. pas dikasih 77 pertanyaan terselip pertanyaan 
-    ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh lha wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf ✨<br><br>
+    ''Apakah kamu mau lahir ke bumi? disana ada Tiara'' gw be like ''Lho ya boleh lha wong ditawari'' :vvVVvV SORRYY FREAK BGT YYHHHH wkekekek maaf.
+    gua minta tolong sebisa mungkin repotin gua ya, kalo butuh apa-apa, kalo mau bantuan gua, gua open 25 jam bantuan :vvv InsyaAllah kalau gua mampu pasti bakalan gua tolong.
+    hoo apalagi yaa, i hope your mom will get a long-live, your future will be bright, will get a lot of money until bisa kabur dari WNI, ho sehat sehat anak perempuan pertama. iloveyou sm adikku<3 <br><br>
     <span style="font-size: 22px; color: #ff3366;"><b>🎁 Pertanyaan Terakhir: Kapan nih kita bertemu lagih? Ditunggu undangannya ya! 🍕🍰</b></span>
     </p>
     """, unsafe_allow_html=True)
