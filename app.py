@@ -87,20 +87,35 @@ st.markdown(f"""
 
 # 1. HALAMAN PALING DEPAN: ISI NAMA
 if st.session_state.tahap == "nama":
-    st.markdown("<h3 style='text-align: center; color: #333333;'>Isi nama sendiri, jangan manja.</h3>", unsafe_allow_html=True)
-    nama = st.text_input("Nama", key="input_nama_mutia", placeholder="Ketik nama lo...", label_visibility="collapsed")
+    st.markdown("<h3 style='text-align: center; color: #333333; font-family: Fredoka, sans-serif;'>Isi nama sendiri, jangan manja. Udah gede juga</h3>", unsafe_allow_html=True)
 
-    if st.button("Masuk", use_container_width=True):
-        if nama.strip().lower() == "mutia":
-            st.session_state.salah_nama = False
-            st.session_state.tahap = "tanya"
-            st.rerun()
-        else:
-            st.session_state.salah_nama = True
-            st.rerun()
+    with st.form("form_mutia"):
+        nama = st.text_input("Nama", placeholder="Ketik nama lo...", label_visibility="collapsed")
+        masuk = st.form_submit_button("Masuk", use_container_width=True)
 
-    if st.session_state.salah_nama:
+        if masuk:
+            if nama.strip().lower() == "namaku mutia r.a":
+                st.session_state.salah_nama = 0
+                st.session_state.tahap = "tanya"
+                st.rerun()
+            else:
+                st.session_state.salah_nama += 1
+                st.rerun()
+                
+    s = st.session_state.salah_nama
+    if s > 0:
         st.error("BAGUS! nama sendiri aja lupa")
+        if s == 2:
+            st.warning("Lu udah 17 tahun dan gak hafal nama sendiri?? hebat")
+        elif s == 3:
+            st.error("Masih gabisa nebak nama sendiri??")
+        elif s >= 4:
+            teks_extra = [
+                "Coba ingat ingat sendiri anjir!",
+                "Si bego gabisa tau nama sendiri",
+                "HHH yaudah hint deh. nama depan + nama singkatan belakang. misal gua Annisa F.N.F. berarti lu apa, dah tuh"
+            ]
+            st.warning(f"Salah ke-{s}: {teks_extra[(s - 4) % len(teks_extra)]}")
 
 # 2. HALAMAN PERTANYAAN UTAMA
 elif st.session_state.tahap == "tanya":
@@ -108,7 +123,7 @@ elif st.session_state.tahap == "tanya":
 
     st.markdown('<div class="glass-card">', unsafe_allow_html=True)
     st.image("https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZnFhajA5ZHZtbTA3MDc4eGp2NnEyYnRheGw5eWVhOTVscjBiY2JrbiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/OqKrj1ARvDxne2oqFT/giphy.gif", use_container_width=True)
-    st.markdown('<p class="mega-text">Denger-denger hari ini pacarnyah furuya rei ulang tahun <br><b>you kan? ap bukan?</b></p>', unsafe_allow_html=True)
+    st.markdown('<p class="mega-text">Denger-denger pacarnyah furuya rei ulang tahun <br><b>you kan? ap bukan?</b></p>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     lebar_iya = 1 + (st.session_state.hitung * 0.6)
@@ -119,10 +134,14 @@ elif st.session_state.tahap == "tanya":
         teks_iya = "Iya"
         if st.session_state.hitung >= 2:
             teks_iya = "Iya, Ngaku deh!"
-        if st.session_state.hitung >= 4:
+        if st.session_state.hitung >= 3:
             teks_iya = "IYA KOK, UDAH PENCET AJA!"
-        if st.session_state.hitung >= 6:
+        if st.session_state.hitung >= 4:
             teks_iya = "PENCET INI ATAU GUE NGAMBEK! 🔥"
+        if st.session_state.hitung >= 5:
+            teks_iya = "PENCET INI GAK!!!!"
+        if st.session_state.hitung >= 4:
+            teks_iya = "PENCET YANG INI WOY MONKEY!!"
 
         if st.button(teks_iya, use_container_width=True):
             st.session_state.tahap = "ucapan"
@@ -144,7 +163,7 @@ elif st.session_state.tahap == "tanya":
         elif pesan_loop == 3:
             st.error(f"WOY MONYET! Ngaku aja napa!")
         elif pesan_loop == 4:
-            st.info(f"Tombol 'Nggak'-nya makin ciut tuh di pojok! Pencet 'Iya' yang raksasa!")
+            st.info(f"Tombol 'Nggak'-nya makin ciut tuh! Pencet 'Iya' yang raksasa!")
         elif pesan_loop == 5:
             st.info(f"PENCET TOMBOL SEBELAH GAK!?")
         else:
@@ -163,7 +182,7 @@ else:
     st.markdown("""
     <p class="mega-text">
     🎂 <b>Happy Birthday, Bsf!</b> 🎂<br><br>
-    HHHH nyampe jg sampai sini hohoho
+    HHHH nyampe jg sampai sini hhhhhh capek gw monkey
     Happy Birthday ya my dearest beloved best friend..
     sumoah gw effort loh ya buat nyah asli, yh walau kaga bagus bagus amat anjir karna ilmu gw yg terbatas :V
     wohooo finally akhirnya lu udh 17 tahun ya astagaa, anjrit ini kah rasanya seperti melihat anak gw tumbuh besar huhuhuhu
@@ -176,7 +195,7 @@ else:
     """, unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
-    if st.button("Ulangi Kemegahan 🔄", use_container_width=True):
+    if st.button("Kembali ke awal", use_container_width=True):
         st.session_state.tahap = "nama"
         st.session_state.hitung = 0
         st.session_state.salah_nama = False
